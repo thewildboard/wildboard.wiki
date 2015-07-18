@@ -1,53 +1,5 @@
-# Dashboard
-
-## Install
-
-Install Node.js and MongoDB on your system. For Linux machines it'd be something like this:
-
-    sudo apt-get install node mongodb
-
-Install project dependencies:
-
-    npm install
-
-Generate self-signed server certificates:
-
-    mkdir ssl && cd ssl
-    openssl genrsa -out server-key.pem 2048
-    openssl req -new -sha256 -key server-key.pem -out server-csr.pem
-    openssl x509 -req -in server-csr.pem -signkey server-key.pem -out server-cert.pem
-    rm server-csr.pem
-
-
-## Run
-
-To run the application:
-
-    node ./
-
-The server is at `https://localhost:3000/`
-
-To run the tests:
-
-    npm test
-
-
-##Documentation
-
-###Events (Internal use)
-To add dinamic functionality we have created events on the project. These events supports more than one callback
-The core includes the functions on and call, and they should be used like this:
-```javascript
-core.on('serverSetup', function(data){
-    //'data' contains the possible attributes that will come from the event.
-    //Anything can be returned, and it will be received as an array of results.
-    return ""; 
-});
-
-//To call an event just use the function 'call' and pass the attributes you want.
-var results = core.call('serverSetup', data);
-//results contains all the results from the events inside an array.
-```
+# Wildboard
+The Wildboard is a dashboard designed to be installed and connected to any service and provide clear information to the final user.
 
 ## Issues
 
